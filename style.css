@@ -1,0 +1,190 @@
+@font-face{font-family:Euro;src:url("media/ui/eurostile.ttf")}
+*{box-sizing:border-box}
+body{margin:0;background:white;display:grid;place-items:center;min-height:100vh;min-height:100dvh;font:16px Arial,sans-serif}
+main{width:min(100vw,147.107vh);width:min(100vw,147.107dvh);aspect-ratio:712/484;position:relative;container-type:inline-size;user-select:none}
+canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+canvas.mouse-aim{cursor:none}
+button{cursor:pointer;color:#111;font:inherit;background:none;border:0;padding:0}
+main>button{position:absolute;left:0;width:5%;height:5%;bottom:7%;border-radius:5px}
+main>button:hover{background:#0001}
+#sound{bottom:2.2%}
+#sound[aria-pressed=false]::after{content:"";display:block;background:#c22;width:56%;height:2px;margin:auto;transform:rotate(-45deg)}
+#full{left:auto;right:1%;color:#777;font-size:3cqw;opacity:0}
+main:hover #full,#full:focus{opacity:1}
+nav{position:absolute;top:51%;left:7%;width:86%;display:flex;justify-content:space-between;align-items:center}
+nav[hidden]{display:none}
+#menu button {
+  width:29.5%;
+  position:relative;
+  transform:rotate(var(--rest, 3deg));
+  transition:transform 230ms cubic-bezier(.21,.8,.32,1.45);
+}
+#menu button:first-child { --rest:-4deg; }
+#menu button:nth-child(2) { --rest:2deg; }
+#menu img {
+  width:100%;
+  display:block;
+  filter:drop-shadow(0 .35cqw .18cqw #0005);
+  transition:filter 160ms ease-out;
+}
+#menu button:is(:hover,:focus-visible) {
+  z-index:1;
+  transform:translateY(-1.15cqw) rotate(0) scale(1.11);
+}
+#menu button:is(:hover,:focus-visible) img {
+  filter:sepia(.68) hue-rotate(50deg) saturate(2.4) drop-shadow(0 .65cqw .25cqw #0005);
+}
+#menu button:active { transform:translateY(0) rotate(0) scale(.98); }
+.mode-hint {
+  position:absolute;
+  top:100%;
+  left:50%;
+  width:max-content;
+  max-width:108%;
+  padding:.35em .58em;
+  background:#263a24;
+  color:#fff;
+  font:bold clamp(.62rem,2.2cqw,.95rem)/1.15 Arial,sans-serif;
+  border-radius:.4em;
+  pointer-events:none;
+  opacity:0;
+  transform:translate(-50%,0);
+  transition:opacity 140ms ease, transform 200ms ease;
+}
+#menu button:is(:hover,:focus-visible) .mode-hint {
+  opacity:1;
+  transform:translate(-50%,.35em);
+}
+
+dialog {
+  color:#222b22;
+  background:#f8f9f4;
+  width:min(calc(100vw - 24px), 530px);
+  max-height:calc(100dvh - 24px);
+  padding:0;
+  border:1px solid #647462;
+  border-radius:16px;
+  box-shadow:0 18px 52px #1724194d;
+  line-height:1.35;
+}
+dialog::backdrop { background:#202a2466; }
+dialog form { padding:clamp(14px,4vw,24px); }
+dialog :focus-visible, #menu button:focus-visible { outline:2px solid #356a39; outline-offset:4px; }
+.settings-header { margin-bottom:14px; }
+.settings-header h1 {
+  margin:0 0 7px;
+  font: bold clamp(1.3rem,5vw,1.9rem)/1.05 Euro,Arial,sans-serif;
+}
+dialog details { font-size:.9rem; color:#3b5140; }
+dialog summary { width:max-content; cursor:pointer; }
+dialog details p { margin:6px 0 0; }
+dialog fieldset {
+  display:grid;
+  gap:7px 12px;
+  min-width:0;
+  margin:0 0 12px;
+  padding:9px 11px 11px;
+  border:1px solid #c8d1c3;
+  border-radius:9px;
+  background:#fff;
+}
+dialog legend { padding:0 5px; font:bold 1.05rem Euro,Arial,sans-serif; }
+.weapon-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.weapon-options label,.shake-option {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:30px;
+  cursor:pointer;
+  font-size:.9rem;
+}
+dialog input[type="checkbox"] {
+  appearance:none;
+  flex:none;
+  width:39px;
+  height:23px;
+  margin:0;
+  position:relative;
+  border:1px solid #6d746f;
+  border-radius:14px;
+  background:#757c77;
+  cursor:pointer;
+  transition:background-color 140ms ease;
+}
+dialog input[type="checkbox"]::before {
+  content:"";
+  position:absolute;
+  width:15px;
+  height:15px;
+  top:3px;
+  left:3px;
+  border-radius:50%;
+  background:#fff;
+  transition:transform 140ms ease;
+}
+dialog input[type="checkbox"]:checked { background:#32783d; border-color:#286333; }
+dialog input[type="checkbox"]:checked::before { transform:translateX(16px); }
+.weapon-actions,.shake-option { grid-column:1/-1; }
+.weapon-actions { display:flex; flex-wrap:wrap; gap:5px 12px; }
+.weapon-actions button { color:#2c6133; padding:4px 0; font-size:.83rem; text-decoration:underline; }
+.match-options { grid-template-columns:minmax(0,1fr) auto; align-items:center; font-size:.9rem; }
+dialog select { font:inherit; color:inherit; padding:5px; border:1px solid #9da89c; background:#f8f9f4; border-radius:5px; }
+dialog footer { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:6px; }
+dialog footer button { padding:8px 10px; color:inherit; border:1px solid #a7b2a3; border-radius:6px; font-weight:600; }
+dialog footer button:first-child { margin-right:auto; }
+dialog footer button:hover { background:#e6ece1; }
+dialog footer .resume { color:#fff; background:#315839; border-color:#315839; }
+dialog footer .resume:hover { background:#23442a; }
+.debug-option {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+  font-size:.9rem;
+  cursor:pointer;
+}
+#game-layout.debug-visible {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-bottom:12px;
+  gap:14px;
+}
+#debug-panel {
+  width:min(calc(100vw - 24px), 420px);
+  border:1px solid #526454;
+  border-radius:8px;
+  background:#17231c;
+  color:#e3efe3;
+  padding:12px 14px;
+  font:.8rem/1.5 Consolas, ui-monospace, monospace;
+  font-variant-numeric:tabular-nums;
+}
+#debug-panel[hidden] { display:none; }
+#debug-panel h2, #debug-panel h3 { color:#aadeae; margin:0 0 4px; }
+#debug-panel h2 { display:flex; justify-content:space-between; font-size:1rem; }
+#debug-panel h3 { margin-top:10px; font-size:.85rem; }
+#debug-panel pre {
+  margin:0;
+  font:inherit;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+#debug-panel kbd, .debug-option kbd {
+  font:inherit;
+  padding:0 4px;
+  border:1px solid currentColor;
+  border-radius:3px;
+}
+@media (min-width:1100px) {
+  #game-layout.debug-visible { flex-direction:row; padding-bottom:0; }
+  #game-layout.debug-visible main { width:min(calc(100vw - 342px),147.107dvh); }
+  #debug-panel { width:306px; flex:none; }
+}
+@media (max-width:350px) {
+  .weapon-options { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #menu button, #menu img, .mode-hint, dialog input[type="checkbox"], dialog input[type="checkbox"]::before { transition:none; }
+  #menu button:is(:hover,:focus-visible), #menu button:active { transform:rotate(var(--rest,3deg)); }
+}
