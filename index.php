@@ -131,12 +131,12 @@ $modes = [
 </fieldset>
 
 <fieldset><legend>Más opciones</legend>
-<label class="debug-option"><input type="checkbox" name="debug" aria-controls="debug-panel"> Debug <kbd>F3</kbd></label>
+<label style="display: none;" class="debug-option"><input type="checkbox" name="debug" aria-controls="debug-panel"> Debug <kbd>F3</kbd></label>
 <label class="debug-option"><input type="checkbox" name="darkBoard"> Tablero gris oscuro (experimental)</label>
-<label class="debug-option"><input type="checkbox" name="advancedCollisions"> Colisiones avanzadas entre armas</label>
-<label class="debug-option"><input type="checkbox" name="alternateAudio"
+<label style="display: none;" class="debug-option"><input type="checkbox" name="advancedCollisions"> Colisiones avanzadas entre armas</label>
+<label style="display: none;" class="debug-option"><input type="checkbox" name="alternateAudio"
   data-files="<?= htmlspecialchars(json_encode(array_map(fn($path) => substr($path, strlen(__DIR__.'/media/audio/Alternativos/')), glob(__DIR__.'/media/audio/Alternativos/{*,eventos/*}.mp3', GLOB_BRACE) ?: [])), ENT_QUOTES) ?>"> Usar sonidos alternativos</label>
-<label class="debug-option"><input type="checkbox" name="eventAudio" checked
+<label style="display: none;" class="debug-option"><input type="checkbox" name="eventAudio" 
   data-files="<?= htmlspecialchars(json_encode(array_map('basename', glob(__DIR__.'/media/audio/eventos/*.mp3') ?: [])), ENT_QUOTES) ?>"> Activar sonidos de eventos</label>
 <label class="debug-option"><input type="checkbox" name="recordReplays"> Grabar las próximas partidas</label>
 </fieldset>
