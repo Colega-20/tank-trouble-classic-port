@@ -181,7 +181,7 @@
 }
 
 #ready-difficulty {
-  --difficulty-track: linear-gradient(to right, #a4c990 var(--difficulty-progress, 50%), #dce6d8 var(--difficulty-progress, 50%));
+  --difficulty-track: linear-gradient(to right, #a4c990 var(--difficulty-progress, 100%), #dce6d8 var(--difficulty-progress, 50%));
   appearance: none;
   display: block;
   width: 100%;
@@ -249,4 +249,3 @@
   outline: 2px solid #354c41;
   outline-offset: 3px;
 }
-

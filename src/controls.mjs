@@ -268,7 +268,7 @@ export function createControls({
     difficultySlider.addEventListener('input', () => {
       const position = difficultySlider.valueAsNumber;
       difficultySlider.setAttribute('aria-valuetext', difficultyNames[position]);
-      difficultySlider.style.setProperty('--difficulty-progress', position * 50 + '%');
+      difficultySlider.style.setProperty('--difficulty-progress', position * 100 + '%');
     });
     readyUi.querySelector('#ready-mouse').onclick = () => confirmReady('Click');
     readyScreen.addEventListener('pointerdown', (event) => {

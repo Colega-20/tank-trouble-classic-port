@@ -17,7 +17,7 @@ $modes = [
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tank Trouble</title>
+<title>Classic Tank Trouble</title>
 <link rel="icon" href="media/favicon.ico" type="image/x-icon">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="game.js"></script>
@@ -26,7 +26,7 @@ $modes = [
 <body>
 <div id="game-layout">
 <main id="stage">
-<canvas width="712" height="484" id="game" tabindex="0" aria-label="Tank Trouble" data-models='<?=json_encode($models)?>'></canvas>
+<canvas width="712" height="484" id="game" tabindex="0" aria-label="Classic Tank Trouble" data-models='<?=json_encode($models)?>'></canvas>
 <div id="round-clock" role="timer" aria-label="Tiempo restante de la ronda" hidden>
   <svg viewBox="0 0 32 36" aria-hidden="true">
     <path d="M16 7V3M12 3h8M23 9l3-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
@@ -73,9 +73,9 @@ $modes = [
     <label><input id="ready-coop" type="checkbox" checked> Juntos contra Laika</label>
     <div class="ready-difficulty-control">
       <label for="ready-difficulty">Dificultad de Laika</label>
-      <input id="ready-difficulty" type="range" min="0" max="2" step="1" value="1" aria-valuetext="Normal">
+      <input id="ready-difficulty" type="range" min="0" max="1" step="1" value="1" aria-valuetext="Normal">
       <div class="ready-difficulty-labels" aria-hidden="true">
-        <span>Baby</span><span>Normal</span><span>Experta</span>
+        <span>Baby</span><span>Normal</span><span style="display: none;">Experta</span>
       </div>
     </div>
   </div>
