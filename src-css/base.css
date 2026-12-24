@@ -1,0 +1,119 @@
+@font-face {
+  font-family: Euro;
+  src: url("../media/ui/eurostile.ttf")
+}
+
+* {
+  box-sizing: border-box
+}
+
+body {
+  margin: 0;
+  background: white;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font: 16px Arial, sans-serif
+}
+
+body.dark-board {
+  background: #434343;
+}
+
+main {
+  width: min(100vw, 147.107vh);
+  width: min(100vw, 147.107dvh);
+  aspect-ratio: 712/484;
+  position: relative;
+  container-type: inline-size;
+  user-select: none
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none
+}
+
+canvas.mouse-aim {
+  cursor: none
+}
+
+button {
+  cursor: pointer;
+  color: #111;
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0
+}
+
+main>button {
+  position: absolute;
+  left: 0;
+  width: 5%;
+  height: 5%;
+  bottom: 7%;
+  border-radius: 5px
+}
+
+main>button:not(:where(#open-replays)):hover {
+  background: #0001
+}
+
+#sound {
+  bottom: 2.2%
+}
+
+#sound[aria-pressed=false]::after {
+  content: "";
+  display: block;
+  background: #c22;
+  width: 56%;
+  height: 2px;
+  margin: auto;
+  transform: rotate(-45deg)
+}
+
+#full {
+  left: auto;
+  right: 1%;
+  color: #777;
+  font-size: 3cqw;
+  opacity: 0
+}
+
+main:hover #full,
+#full:focus {
+  opacity: 1
+}
+
+nav {
+  position: absolute;
+  top: 52.4%;
+  left: 7%;
+  width: 86%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center
+}
+
+main:has(#menu:not([hidden])) #settings {
+  bottom: 20.4%;
+}
+
+main:has(#menu:not([hidden])) #sound {
+  bottom: 15.5%;
+}
+
+main:has(#menu:not([hidden])) #full {
+  bottom: 20.4%;
+}
+
+nav[hidden] {
+  display: none
+}
+

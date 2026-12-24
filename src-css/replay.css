@@ -1,0 +1,265 @@
+#menu[hidden]~#open-replays,
+#replay-player[hidden],
+#replay-history [role="status"]:empty {
+  display: none;
+}
+
+#replay-history ol {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+}
+
+#replay-history li button {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #adbaaa;
+  border-radius: 5px;
+  text-align: left;
+}
+
+#replay-history button:hover {
+  background: #e5ece1;
+}
+
+@media (min-width: 1100px) {
+  #game-layout.debug-visible:has(#replay-player:not([hidden])) main {
+    max-width: calc(100vw - 342px);
+  }
+}
+
+#game-layout:has(#replay-player:not([hidden])) main {
+  --replay-toolbar-space: 64px;
+  width: min(100vw, max(180px, calc((100dvh - var(--replay-toolbar-space)) * 1.47107)));
+  margin-bottom: var(--replay-toolbar-space);
+}
+
+#replay-player {
+  --replay-accent: #a9e284;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: auto minmax(60px, 1fr) auto auto auto;
+  grid-template-areas: "play timeline clock speed exit";
+  align-items: center;
+  gap: clamp(6px, 1.6cqw, 16px);
+  padding: 9px clamp(10px, 2cqw, 20px);
+  border: 1px solid #50584e;
+  border-radius: 11px;
+  background: #252a25;
+  color: #f1f5ed;
+  font: 600 clamp(12px, 2cqw, 14px)/1.2 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+}
+
+#replay-toggle {
+  grid-area: play;
+  min-width: 7.3em;
+}
+
+#replay-exit {
+  grid-area: exit;
+}
+
+#replay-player output {
+  grid-area: clock;
+  text-align: right;
+  white-space: nowrap;
+  color: #d6ddd4;
+  user-select: text;
+}
+
+#replay-player button,
+#replay-player select {
+  min-height: 34px;
+  padding: 0 .8em;
+  border: 1px solid #697567;
+  border-radius: 7px;
+  background: #333b32;
+  color: inherit;
+  font: inherit;
+}
+
+#replay-player button:hover,
+#replay-player select:hover {
+  border-color: var(--replay-accent);
+  background: #414b3f;
+}
+
+#replay-player #replay-toggle {
+  border-color: var(--replay-accent);
+  background: var(--replay-accent);
+  color: #182817;
+}
+
+#replay-player #replay-toggle:hover {
+  background: #c4efa9;
+}
+
+.replay-speed {
+  grid-area: speed;
+  position: relative;
+}
+
+.replay-speed::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  right: .8em;
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+#replay-player select {
+  appearance: none;
+  width: 100%;
+  padding-right: 2em;
+  cursor: pointer;
+}
+
+#replay-player option {
+  background: #333b32;
+  color: #f1f5ed;
+}
+
+#replay-player option:checked {
+  background: #a9e284;
+  color: #182817;
+}
+
+.replay-timeline {
+  grid-area: timeline;
+  position: relative;
+  min-width: 0;
+}
+
+.replay-markers {
+  position: absolute;
+  z-index: 1;
+  inset: 2px 7.5px auto;
+  pointer-events: none;
+}
+
+.replay-marker-group {
+  position: absolute;
+  display: flex;
+  gap: 1px;
+  transform: translateX(-50%);
+}
+
+.replay-marker-group i {
+  width: 2px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--marker-color, #fff);
+  box-shadow: 0 0 0 1px #252a25;
+}
+
+.replay-marker-group [data-kind="green"] {
+  --marker-color: #55ed51;
+}
+
+.replay-marker-group [data-kind="red"] {
+  --marker-color: #ff5353;
+}
+
+.replay-marker-group [data-kind="blue"] {
+  --marker-color: #5594ff;
+}
+
+.replay-marker-group [data-kind="laika"] {
+  --marker-color: #000;
+  box-shadow: 0 0 0 1px #ddd;
+}
+
+.replay-marker-group [data-kind="laika-baby"] {
+  --marker-color: #ed84ac;
+}
+
+#replay-player input[type="range"] {
+  position: relative;
+  z-index: 2;
+  --replay-track: linear-gradient(to right, var(--replay-accent) var(--replay-progress, 0%), #535e51 var(--replay-progress, 0%));
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+#replay-player input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--replay-track);
+}
+
+#replay-player input::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--replay-track);
+}
+
+#replay-player input::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  margin-top: -4.5px;
+
+  border: 2px solid #252a25;
+  border-radius: 50%;
+  background: #eff9ea;
+  box-shadow: 0 0 0 1px var(--replay-accent);
+}
+
+#replay-player input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #252a25;
+  border-radius: 50%;
+  background: #eff9ea;
+  box-shadow: 0 0 0 1px var(--replay-accent);
+}
+
+#replay-player :focus-visible {
+  outline: 2px solid var(--replay-accent);
+  outline-offset: 3px;
+}
+
+@container (max-width: 500px) {
+  #replay-player {
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas: "timeline timeline timeline timeline" "play clock speed exit";
+    gap: 2px 9px;
+  }
+}
+
+@container (max-width: 300px) {
+  #replay-player {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "timeline timeline clock" "play speed exit";
+  }
+
+  #replay-player #replay-toggle {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 500px),
+(max-height: 420px) {
+  #game-layout:has(#replay-player:not([hidden])) main {
+    --replay-toolbar-space: 98px;
+  }
+}
+

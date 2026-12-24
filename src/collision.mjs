@@ -59,6 +59,25 @@ export function findWallContact(wallIndex, x, y, hull, accepts = null) {
   return contact;
 }
 
+// Las piezas convexas se tocan si no existe un eje que las separe.
+export function hullPartsTouch(a, b, dx, dy) {
+  function separated(part, other, offsetX, offsetY) {
+    for (const axis of part.axes) {
+      const offset = offsetX * axis.x + offsetY * axis.y;
+      let min = Infinity;
+      let max = -Infinity;
+      for (let i = 0; i < other.xs.length; i++) {
+        const projection = other.xs[i] * axis.x + other.ys[i] * axis.y + offset;
+        min = Math.min(min, projection);
+        max = Math.max(max, projection);
+      }
+      if (min > axis.max + CONTACT_EPSILON || max < axis.min - CONTACT_EPSILON) return true;
+    }
+    return false;
+  }
+  return !separated(a, b, dx, dy) && !separated(b, a, -dx, -dy);
+}
+
 // Intersección entre un segmento y los rectángulos del mapa. Devuelve una
 // fracción de 0 a 1 o null si el fragmento puede completar el paso.
 export function firstWallImpact(wallIndex, origin, dx, dy, radius) {

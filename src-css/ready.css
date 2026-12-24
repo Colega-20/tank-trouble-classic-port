@@ -1,0 +1,252 @@
+/* Las posiciones y los dibujos escalan con el escenario, igual que el lienzo. */
+#ready-screen {
+  position: absolute;
+  inset: 0 0 15%;
+  padding-top: 16.6%;
+  text-align: center;
+  color: #20252b;
+  font: 600 2.25cqw/1.2 Euro, Arial, sans-serif;
+}
+
+.ready-players {
+  display: flex;
+  justify-content: center;
+  gap: 2.5%;
+}
+
+.ready-player {
+  width: 25.5%;
+  --ink: #414950;
+  --face: #e3e7ea;
+}
+
+.ready-player h2 {
+  margin: 0;
+  font: inherit;
+}
+
+.ready-player p {
+  margin: .3em 0 0;
+  font-size: .94em;
+}
+
+.ready-player.confirmed {
+  color: var(--ink);
+}
+
+.ready-player[data-ready-key="KeyQ"].confirmed,
+.ready-laika .ready-player[data-ready-key="KeyM"].confirmed {
+  --ink: #921c2a;
+  --face: #ff9c98;
+}
+
+.ready-player[data-ready-key="KeyM"].confirmed,
+.ready-laika .ready-player[data-ready-key="KeyQ"].confirmed {
+  --ink: #186831;
+  --face: #96e1a5;
+}
+
+.ready-player[data-ready-key="Click"].confirmed {
+  --ink: #194b99;
+  --face: #9ecbff;
+}
+
+.ready-laika [data-ready-key="KeyM"] {
+  order: -1;
+}
+
+.ready-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  width: 100%;
+  height: 4.9em;
+  color: var(--ink);
+}
+
+/* Cada tecla tiene su propia cara superior y un canto profundo. El grupo
+   comparte la perspectiva para que las cuatro teclas descansen en un plano. */
+.ready-controls kbd {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.72em;
+  height: 1.46em;
+  border: .11em solid var(--ink);
+  border-radius: .28em;
+  background: linear-gradient(145deg, white -15%, var(--face) 66%);
+  box-shadow: inset 0 .12em #fff9, 0 .13em 0 var(--ink), 0 .46em 0 var(--ink);
+  /* font:800 .94em/1 Arial,sans-serif; */
+}
+
+.ready-arrows {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: .48em .14em;
+  transform: perspective(14em) rotateX(37deg) rotateZ(-14deg);
+}
+
+.ready-arrows kbd:first-child {
+  grid-column: 2;
+}
+
+.ready-arrows kbd:nth-child(2) {
+  grid-column: 1;
+}
+
+.ready-controls .fire-key {
+  transform: perspective(12em) rotateX(30deg) rotateZ(-14deg);
+}
+
+/* .ready-player[data-ready-key="KeyM"] .fire-key {
+  width: 3.2em;
+} */
+
+/* Ratón de perfil: la carcasa, el pulsador y el cable heredan el color
+   de confirmación. Todo el dibujo pertenece al mismo botón accesible. */
+.ready-mouse-shape {
+  position: relative;
+  width: 4.6em;
+  height: 2.5em;
+  margin-left: 1.65em;
+  border: .14em solid var(--ink);
+  border-radius: 68% 44% 28% 30% / 89% 78% 30% 28%;
+  background: linear-gradient(162deg, #fff 0%, var(--face) 52%, var(--ink) 175%);
+  box-shadow: inset 0 -.32em var(--ink);
+  transform: rotate(-6deg);
+}
+
+.ready-mouse-shape::before {
+  content: "";
+  position: absolute;
+  width: 1.45em;
+  height: .45em;
+  top: .52em;
+  left: .49em;
+  border-bottom: .16em solid var(--ink);
+  border-radius: 50%;
+  transform: rotate(-24deg);
+}
+
+.ready-mouse-shape::after {
+  content: "";
+  position: absolute;
+  right: 100%;
+  bottom: .24em;
+  width: 2em;
+  height: .7em;
+  border: solid var(--ink);
+  border-width: 0 0 .14em .14em;
+  border-radius: 0 0 45% 60%;
+  transform: rotate(9deg);
+}
+
+#ready-team:not([hidden]) {
+  display: inline-flex;
+  flex-direction: column-reverse;
+}
+
+#ready-team {
+  max-width: 30%;
+  margin-top: 1.2em;
+  padding: .65em 1em;
+  gap: .65em 1.2em;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  border: 1px solid #c7d4c3;
+  border-radius: .65em;
+  background: #f6f9f373;
+  color: #263a29;
+}
+
+#ready-team>label {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  cursor: pointer;
+}
+
+.ready-difficulty-control {
+  width: min(12em, 100%);
+  text-align: center;
+}
+
+.ready-difficulty-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: .8em;
+  color: #465c48;
+}
+
+#ready-difficulty {
+  --difficulty-track: linear-gradient(to right, #a4c990 var(--difficulty-progress, 50%), #dce6d8 var(--difficulty-progress, 50%));
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+#ready-difficulty::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--difficulty-track);
+}
+
+#ready-difficulty::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--difficulty-track);
+}
+
+#ready-difficulty::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  margin-top: -4.5px;
+  border: 2px solid #64885c;
+  border-radius: 50%;
+  background: #fff;
+}
+
+#ready-difficulty::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #64885c;
+  border-radius: 50%;
+  background: #fff;
+}
+
+#ready-difficulty:focus-visible {
+  outline: 2px solid #64885c;
+  outline-offset: 2px;
+}
+
+#ready-status {
+  margin: .55em 0 0;
+  font-size: .86em;
+}
+
+#ready-back {
+  position: absolute;
+  bottom: 1%;
+  left: 4%;
+  padding: .5em;
+  color: #46505a;
+  font-size: .9em;
+}
+
+#ready-back:hover {
+  text-decoration: underline;
+}
+
+#ready-screen :focus-visible {
+  outline: 2px solid #354c41;
+  outline-offset: 3px;
+}
+

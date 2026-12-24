@@ -1,0 +1,125 @@
+#game-layout.debug-visible {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 12px;
+  gap: 14px;
+}
+
+#debug-panel {
+  width: min(calc(100vw - 24px), 420px);
+  border: 1px solid #526454;
+  border-radius: 8px;
+  background: #17231c;
+  color: #e3efe3;
+  padding: 12px 14px;
+  font: .8rem/1.5 Consolas, ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+#debug-panel[hidden] {
+  display: none;
+}
+
+#debug-panel h2,
+#debug-panel h3 {
+  color: #aadeae;
+  margin: 0 0 4px;
+}
+
+#debug-panel h2 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+}
+
+#debug-panel h3 {
+  margin-top: 10px;
+  font-size: .85rem;
+}
+
+#debug-panel pre {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#debug-panel pre span {
+  transition: color .18s ease, text-shadow .18s ease;
+}
+
+#debug-panel pre .state {
+  color: #d6f5a8;
+}
+
+#debug-panel pre .timing {
+  color: #83e9e2;
+}
+
+#debug-panel pre .memory {
+  color: #f5ca83;
+}
+
+#debug-panel pre .gpu {
+  color: #d2a8ff;
+}
+
+#debug-panel pre .canvas {
+  color: #8fc7ff;
+}
+
+#debug-panel pre .map {
+  color: #ffb3d9;
+}
+
+#debug-panel pre .resources {
+  color: #9ee6b7;
+}
+
+#debug-panel pre .tank-name {
+  color: #ffcf70;
+  font-weight: 700;
+}
+
+#debug-panel pre .tank-angle {
+  color: #8fe5ff;
+}
+
+#debug-panel pre .tank-position {
+  color: #c5b5ff;
+}
+
+#debug-panel pre .detail {
+  color: #d7e1d7;
+}
+
+#debug-panel pre span:hover {
+  color: #fff4c2;
+  text-shadow: 0 0 8px currentColor;
+}
+
+#debug-panel kbd,
+.debug-option kbd {
+  font: inherit;
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+
+@media (min-width:1100px) {
+  #game-layout.debug-visible {
+    flex-direction: row;
+    padding-bottom: 0;
+  }
+
+  #game-layout.debug-visible main {
+    width: min(calc(100vw - 342px), 147.107dvh);
+  }
+
+  #debug-panel {
+    width: 306px;
+    flex: none;
+  }
+}
+

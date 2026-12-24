@@ -1,0 +1,238 @@
+#menu button {
+  width: 29.8%;
+  position: relative;
+}
+
+:is(#menu button, #open-replays) {
+  transform: rotate(var(--rest, 3deg));
+  transition: transform 230ms cubic-bezier(.21, .8, .32, 1.45);
+}
+
+#menu button:first-child {
+  --rest: 2deg;
+}
+
+#menu button:nth-child(2) {
+  width: 30.4%;
+  bottom: .15cqw;
+  --rest: 2.5deg;
+}
+
+#menu button:nth-child(3) {
+  width: 29%;
+  --rest: 1.5deg;
+}
+
+#menu img {
+  width: 100%;
+  display: block;
+}
+
+:is(#menu img, .replay-sign) {
+  filter: drop-shadow(0 .35cqw .18cqw #0005);
+  transition: filter 160ms ease-out;
+}
+
+#open-replays:is(:hover, :focus-visible) {
+  z-index: 1;
+  transform: translateY(-1.15cqw) rotate(0) scale(1.11);
+}
+
+#open-replays:is(:hover, :focus-visible) .replay-sign {
+  filter: sepia(.68) hue-rotate(50deg) saturate(2.4) drop-shadow(0 .65cqw .25cqw #0005);
+}
+
+#open-replays:active {
+  transform: translateY(0) rotate(0) scale(.98);
+}
+
+#open-replays {
+  --rest: -3deg;
+  inset-inline: 0;
+  bottom: 10%;
+  width: 26%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 0;
+}
+
+.replay-sign {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  aspect-ratio: 3.7;
+  color: #0b0b0b;
+  font: 900 2.8cqw/1 "Arial Black", Arial, sans-serif;
+  /* letter-spacing: .025em; */
+  text-transform: uppercase;
+}
+
+.replay-sign::before,
+.replay-sign::after,
+.replay-sign span {
+  grid-area: 2 / 1;
+}
+
+.replay-sign::before {
+  content: "";
+  background: #090909;
+  clip-path: polygon(4% 0, 98% 10%, 100% 90%, 0 98%);
+}
+
+.replay-sign::after {
+  content: "";
+  background: #fff;
+  clip-path: polygon(6% 10%, 96% 15%, 97% 83%, 4% 89%);
+}
+
+.replay-sign span {
+  z-index: 1;
+  align-self: center;
+  transform: scaleX(.94);
+}
+
+/* El botón conserva su área de entrada mientras se balancea el dibujo. */
+.mode-art {
+  display: block;
+  position: relative;
+  pointer-events: none;
+  transform-origin: 50% 30%;
+}
+
+.mode-active,
+.mode-hint {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 140ms ease, transform 260ms cubic-bezier(.2, .85, .36, 1.25);
+}
+
+.mode-active {
+  inset: 0;
+}
+
+#menu .mode-hint {
+  width: 81%;
+  left: 9.5%;
+  top: 75%;
+  transform: translateY(-50%);
+  z-index: -1;
+}
+
+.menu-laika {
+  visibility: hidden;
+  position: absolute;
+  pointer-events: none;
+  left: 12.6%;
+  bottom: 106%;
+  width: 17.5%;
+  aspect-ratio: 137 / 257;
+  transform: translateY(32%) scaleX(-1);
+  z-index: 0;
+}
+
+.menu-laika::before,
+.menu-laika::after {
+  content: "";
+  position: absolute;
+  background-size: 100% 100%;
+}
+
+.menu-laika::before {
+  inset: 0;
+  background-image: url("../media/ui/laika.png");
+  clip-path: polygon(0 47%, 22% 47%, 36% 40%, 61% 47%, 75% 55%, 100% 55%, 100% 100%, 0 100%);
+}
+
+.menu-laika::after {
+  width: 80.3%;
+  height: 47.86%;
+  left: 19.7%;
+  top: 1%;
+  background-image: url("../media/ui/menu-laika-head.png");
+  transform-origin: 36% 87%;
+}
+
+#menu button:is(:hover, :focus-visible) {
+  z-index: 2;
+  transform: scale(1.26);
+}
+
+#menu button:is(:hover, :focus-visible) .mode-idle {
+  opacity: 0;
+}
+
+#menu button:is(:hover, :focus-visible) :is(.mode-active, .mode-hint) {
+  opacity: 1;
+}
+
+#menu button:is(:hover, :focus-visible) .mode-hint {
+  transform: translateY(0);
+}
+
+#menu:has(button:first-child:is(:hover, :focus-visible)) .menu-laika {
+  visibility: visible;
+}
+
+#menu button:first-child .mode-hint {
+  top: 68%;
+}
+
+#menu button:nth-child(2) .mode-hint {
+  top: 64%;
+}
+
+#menu button:active {
+  transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #menu button:not(:hover, :focus-visible) .mode-art {
+    animation: sign-sway 2.8s ease-in-out infinite;
+  }
+
+  #menu:has(button:first-child:is(:hover, :focus-visible)) .menu-laika {
+    animation: laika-rise 330ms ease-out;
+  }
+
+  #menu:has(button:first-child:is(:hover, :focus-visible)) .menu-laika::after {
+    animation: laika-look-up 5s ease-in-out infinite;
+  }
+}
+
+@keyframes laika-rise {
+  from {
+    transform: translateY(82%) scaleX(-1);
+    clip-path: inset(0 0 82% 0);
+  }
+
+  to {
+    transform: translateY(32%) scaleX(-1);
+    clip-path: inset(0 0 32% 0);
+  }
+}
+
+@keyframes sign-sway {
+
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+
+  50% {
+    transform: translateY(-.24cqw) rotate(1.8deg);
+  }
+}
+
+@keyframes laika-look-up {
+
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+
+  74%,
+  82% {
+    transform: rotate(-10deg);
+  }
+}
+

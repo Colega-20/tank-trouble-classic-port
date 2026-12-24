@@ -1,0 +1,293 @@
+dialog {
+  color: #222b22;
+  background: #f8f9f4;
+  width: min(calc(100vw - 24px), 530px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid #647462;
+  border-radius: 16px;
+  box-shadow: 0 18px 52px #1724194d;
+  line-height: 1.35;
+}
+
+dialog::backdrop {
+  background: #202a2466;
+}
+
+dialog form {
+  padding: clamp(14px, 4vw, 13px);
+}
+
+dialog :focus-visible,
+:is(#menu button, #open-replays):focus-visible {
+  outline: 2px solid #356a39;
+  outline-offset: 4px;
+}
+
+.settings-header {
+  margin-bottom: 14px;
+}
+
+.settings-header h1 {
+  margin: 0 0 7px;
+  font: bold clamp(1.3rem, 5vw, 1.9rem)/1.05 Euro, Arial, sans-serif;
+}
+
+dialog details {
+  font-size: .9rem;
+  color: #3b5140;
+}
+
+dialog summary {
+  width: max-content;
+  cursor: pointer;
+}
+
+dialog details p {
+  margin: 6px 0 0;
+}
+
+dialog fieldset {
+  display: grid;
+  gap: 7px 12px;
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 9px 11px 11px;
+  border: 1px solid #c8d1c3;
+  border-radius: 9px;
+  background: #fff;
+}
+
+dialog legend {
+  padding: 0 5px;
+  font: bold 1.05rem Euro, Arial, sans-serif;
+}
+
+.weapon-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.weapon-options label,
+.shake-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  cursor: pointer;
+  font-size: .9rem;
+}
+
+dialog input[type="checkbox"],
+#ready-coop {
+  appearance: none;
+  flex: none;
+  width: 39px;
+  height: 23px;
+  margin: 0;
+  position: relative;
+  border: 1px solid #6d746f;
+  border-radius: 14px;
+  background: #757c77;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+dialog input[type="checkbox"]::before,
+#ready-coop::before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  top: 3px;
+  left: 3px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 140ms ease;
+}
+
+dialog input[type="checkbox"]:checked,
+#ready-coop:checked {
+  background: #32783d;
+  border-color: #286333;
+}
+
+dialog input[type="checkbox"]:checked::before,
+#ready-coop:checked::before {
+  transform: translateX(16px);
+}
+
+.weapon-actions,
+.shake-option {
+  grid-column: 1/-1;
+}
+
+.weapon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+
+.weapon-actions button {
+  color: #2c6133;
+  padding: 4px 0;
+  font-size: .83rem;
+  text-decoration: underline;
+}
+
+.match-options {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  font-size: .9rem;
+}
+
+#settings-dialog select {
+  appearance: none;
+  min-width: 6.5em;
+  min-height: 36px;
+  padding: 5px 30px 5px 10px;
+  border: 1px solid #83937e;
+  border-radius: 7px;
+  background: #f4f7f0;
+  background-image: linear-gradient(45deg, transparent 50%, #315839 50%),
+    linear-gradient(135deg, #315839 50%, transparent 50%);
+  background-position: right 15px center, right 10px center;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+  color: #263a29;
+  font: inherit;
+  cursor: pointer;
+}
+
+#settings-dialog select:is(:hover, :focus-visible) {
+  border-color: #356a39;
+  background-color: #e7f0e2;
+}
+
+#settings-dialog option {
+  background-color: #f8faf6;
+  color: #263a29;
+}
+
+#settings-dialog option:checked {
+  background-color: #d9ebd4;
+  color: #244729;
+  font-weight: bold;
+}
+
+/* Conserva el desplegable nativo si el navegador no permite dibujar el selector. */
+@supports (appearance: base-select) and selector(::picker(select)) {
+
+  #settings-dialog select,
+  #settings-dialog select::picker(select) {
+    appearance: base-select;
+  }
+
+  #settings-dialog select {
+    padding-inline-end: 10px;
+    background-image: none;
+  }
+
+  #settings-dialog select::picker(select) {
+    margin-block: 4px;
+    padding: 4px;
+    border: 1px solid #83937e;
+    border-radius: 8px;
+    background: #f8faf6;
+    box-shadow: 0 8px 18px #17241933;
+  }
+
+  #settings-dialog select::picker-icon {
+    color: #315839;
+  }
+
+  #settings-dialog option {
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  #settings-dialog option:is(:hover, :focus-visible) {
+    background-color: #e7f0e2;
+  }
+}
+
+#settings-dialog summary,
+#settings-dialog .weapon-actions button {
+  padding: 5px 9px;
+  border: 1px solid #a7b2a3;
+  border-radius: 6px;
+  background: #f4f7f0;
+  color: #2c6133;
+  text-decoration: none;
+}
+
+#settings-dialog :is(summary, .weapon-actions button):hover {
+  background: #e6ece1;
+}
+
+/* #settings-dialog .debug-option {
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px solid #d5ded1;
+  border-radius: 7px;
+  background: #fff;
+} */
+
+#settings-dialog :is(.weapon-options label, .shake-option, .debug-option):hover {
+  background-color: #edf3e9;
+}
+
+#settings-dialog kbd {
+  background: #e7f0e2;
+  color: #2c6133;
+}
+
+@media (forced-colors: active) {
+  #settings-dialog select {
+    appearance: auto;
+    padding-inline-end: 10px;
+    background-image: none;
+  }
+}
+
+dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+dialog footer button {
+  padding: 8px 10px;
+  color: inherit;
+  border: 1px solid #a7b2a3;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+dialog footer button:first-child {
+  margin-right: auto;
+}
+
+dialog footer button:hover {
+  background: #e6ece1;
+}
+
+dialog footer .resume {
+  color: #fff;
+  background: #315839;
+  border-color: #315839;
+}
+
+dialog footer .resume:hover {
+  background: #23442a;
+}
+
+.debug-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .9rem;
+  cursor: pointer;
+}
+

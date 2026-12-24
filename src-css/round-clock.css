@@ -1,0 +1,23 @@
+#round-clock:not([hidden]) {
+  position: absolute;
+  inset: 2% 2% auto auto;
+  display: flex;
+  align-items: flex-end;
+  gap: .7cqw;
+  padding: 0.3cqw 0.7cqw;
+  border-radius: 0.75cqw;
+  background: #202020e8;
+  color: #a0a0a0;
+  font: 700 clamp(12px, 2.5cqw, 22px) Euro, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+#round-clock svg {
+  width: clamp(18px, 3.4cqw, 30px);
+  height: auto;
+}
+
+#round-clock.clock-expiring {
+  color: #ff9292;
+}

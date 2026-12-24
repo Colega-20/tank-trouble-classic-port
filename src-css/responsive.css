@@ -1,0 +1,25 @@
+@media (max-width:350px) {
+  .weapon-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  :is(#menu button, #open-replays),
+  :is(#menu img, .replay-sign),
+  .mode-hint,
+  .mode-active,
+  /* .menu-laika, */
+  dialog input[type="checkbox"],
+  dialog input[type="checkbox"]::before,
+  #ready-coop,
+  #ready-coop::before {
+    transition: none;
+  }
+
+  :is(#menu button, #open-replays):is(:hover, :focus-visible, :active) {
+    transform: rotate(var(--rest, 3deg));
+  }
+}
+
